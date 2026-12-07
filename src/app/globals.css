@@ -14,6 +14,16 @@
   --dot: rgba(0, 0, 0, 0.06);
   --subtle: rgba(0, 0, 0, 0.04);
   --track: rgba(0, 0, 0, 0.08);
+  --launcher-bg: #f5f7f6;
+  --launcher-sidebar: #ffffff;
+  --launcher-card: #ffffff;
+  --launcher-card-soft: #f0faf4;
+  --launcher-input: #f9fafb;
+  --launcher-border: #e5e7eb;
+  --launcher-text: #1f2937;
+  --launcher-muted: #9ca3af;
+  --launcher-accent: #2ea043;
+  --launcher-accent-soft: #e8f5ec;
 }
 
 [data-theme="dark"] {
@@ -30,6 +40,16 @@
   --dot: rgba(255, 255, 255, 0.05);
   --subtle: rgba(255, 255, 255, 0.03);
   --track: rgba(255, 255, 255, 0.1);
+  --launcher-bg: #101511;
+  --launcher-sidebar: #0a0f0c;
+  --launcher-card: #161c18;
+  --launcher-card-soft: #1a211c;
+  --launcher-input: #1a201b;
+  --launcher-border: #232b25;
+  --launcher-text: #e9edea;
+  --launcher-muted: #8f9993;
+  --launcher-accent: #34d399;
+  --launcher-accent-soft: rgba(34, 197, 94, 0.15);
 }
 
 @theme inline {
@@ -44,6 +64,16 @@
   --color-line-soft: var(--line-soft);
   --color-subtle: var(--subtle);
   --color-track: var(--track);
+  --color-launcher-bg: var(--launcher-bg);
+  --color-launcher-sidebar: var(--launcher-sidebar);
+  --color-launcher-card: var(--launcher-card);
+  --color-launcher-card-soft: var(--launcher-card-soft);
+  --color-launcher-input: var(--launcher-input);
+  --color-launcher-border: var(--launcher-border);
+  --color-launcher-text: var(--launcher-text);
+  --color-launcher-muted: var(--launcher-muted);
+  --color-launcher-accent: var(--launcher-accent);
+  --color-launcher-accent-soft: var(--launcher-accent-soft);
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -115,5 +145,20 @@ body {
 
   .accent-gradient {
     background: linear-gradient(135deg, #60a5fa 0%, var(--accent) 100%);
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.28s ease-out;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

@@ -4,138 +4,235 @@ import { useState } from "react";
 import {
   Home,
   Download,
+  LayoutGrid,
   Palette,
-  Settings2,
+  Settings,
   Play,
-  User,
+  Search,
+  Minus,
+  Square,
+  X,
 } from "lucide-react";
 
 const tabs = [
   { label: "首页", icon: Home },
   { label: "下载中心", icon: Download },
+  { label: "功能", icon: LayoutGrid },
   { label: "外观", icon: Palette },
-  { label: "设置", icon: Settings2 },
+  { label: "设置", icon: Settings },
 ];
 
-function HomeTab() {
-  const versions = [
-    { name: "Infinity", tag: "1.20.1 · Forge" },
-    { name: "天际之城", tag: "1.20.1 · Fabric" },
-    { name: "征程无涯", tag: "1.19.2 · Forge" },
-  ];
+function SideNav({ active, setActive }: { active: number; setActive: (i: number) => void }) {
   return (
-    <div>
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="text-sm font-medium">欢迎回来</div>
-          <div className="mt-0.5 text-[11px] text-muted">选择版本，一键启动</div>
+    <div className="flex w-44 shrink-0 flex-col border-r border-launcher-border bg-launcher-sidebar">
+      <div className="px-4 pt-4">
+        <div className="flex items-center gap-2">
+          <img src="/logo.png" alt="" className="h-8 w-8 shrink-0 rounded-lg" />
+          <div className="leading-tight">
+            <div className="text-sm font-bold text-launcher-text">PDLauncher</div>
+            <div className="whitespace-nowrap text-[10px] text-launcher-muted">Minecraft Launcher</div>
+          </div>
         </div>
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
+      </div>
+      <nav className="mt-4 flex flex-col gap-1 px-2">
+        {tabs.map((tab, i) => {
+          const Icon = tab.icon;
+          const activeTab = i === active;
+          return (
+            <button
+              key={tab.label}
+              type="button"
+              onClick={() => setActive(i)}
+              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs transition-colors ${
+                activeTab
+                  ? "bg-launcher-accent-soft font-medium text-launcher-accent"
+                  : "text-launcher-muted hover:bg-launcher-input"
+              }`}
+            >
+              <Icon className="h-4 w-4" strokeWidth={2} />
+              {tab.label}
+            </button>
+          );
+        })}
+      </nav>
+      <div className="mt-auto px-4 pb-3 text-[10px] text-launcher-muted">正式版 1.0.2</div>
+    </div>
+  );
+}
+
+function PageHeader({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="flex items-start justify-between">
+      <div>
+        <div className="text-lg font-bold text-launcher-text">{title}</div>
+        <div className="mt-0.5 text-xs text-launcher-muted">{subtitle}</div>
+      </div>
+      <div className="flex items-center gap-2 rounded-full border border-launcher-border bg-launcher-card px-2.5 py-1">
+        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[10px] font-bold text-white">
           P
         </div>
-      </div>
-      <div className="mt-4 space-y-2.5">
-        {versions.map((v) => (
-          <div
-            key={v.name}
-            className="flex items-center justify-between rounded-xl border border-line-soft bg-subtle px-3 py-2.5"
-          >
-            <div>
-              <div className="text-xs font-medium">{v.name}</div>
-              <div className="mt-0.5 text-[10px] text-muted">{v.tag}</div>
-            </div>
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-accent text-white">
-              <Play className="h-3 w-3 fill-current" />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-accent text-sm font-medium text-white shadow-[0_8px_24px_rgba(59,130,246,0.4)]">
-        <Play className="h-3.5 w-3.5 fill-current" />
-        启动游戏
+        <span className="text-xs text-launcher-text">Player</span>
+        <span className="text-launcher-muted">▾</span>
       </div>
     </div>
   );
 }
 
-function DownloadTab() {
-  const mods = [
-    { name: "Fabric API", tag: "1.20.1", progress: "100%" },
-    { name: "Sodium", tag: "渲染优化", progress: "64%" },
-    { name: "Iris Shaders", tag: "光影", progress: "0%" },
+function HomeTab() {
+  const versions = [
+    { name: "26.3", tag: "正式版 · 2026/9/15" },
+    { name: "1.21.11", tag: "正式版 · 2025/12/9" },
   ];
   return (
-    <div>
-      <div className="flex items-center justify-between">
-        <div className="text-sm font-medium">Mod 下载</div>
-        <div className="rounded-lg border border-line-soft px-2 py-1 text-[10px] text-muted">
-          Fabric
+    <div className="space-y-3">
+      <div className="rounded-xl bg-gradient-to-r from-launcher-accent-soft to-launcher-card-soft p-3">
+        <div className="text-xs font-semibold text-launcher-text">欢迎回来，Player</div>
+        <div className="mt-0.5 text-[11px] text-launcher-muted">选择版本，一键启动游戏</div>
+      </div>
+      {versions.map((v) => (
+        <div
+          key={v.name}
+          className="flex items-center justify-between rounded-xl border border-launcher-border bg-launcher-card px-3 py-2.5"
+        >
+          <div>
+            <div className="text-sm font-bold text-launcher-text">{v.name}</div>
+            <div className="mt-0.5 text-[10px] text-launcher-muted">{v.tag}</div>
+          </div>
+          <button
+            type="button"
+            className="flex items-center gap-1.5 rounded-lg bg-launcher-accent px-3 py-1.5 text-xs font-medium text-white"
+          >
+            <Play className="h-3 w-3 fill-current" />
+            启动
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-launcher-accent text-sm font-semibold text-white"
+      >
+        <Play className="h-4 w-4 fill-current" />
+        启动游戏
+      </button>
+    </div>
+  );
+}
+
+function DownloadTab() {
+  const versions = [
+    { name: "26.3", tag: "正式版 · 2026/9/15" },
+    { name: "26.2", tag: "正式版 · 2026/6/16" },
+    { name: "1.21.11", tag: "正式版 · 2025/12/9" },
+  ];
+  const cats = ["游戏版本", "模组", "整合包", "光影", "材质包"];
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-1.5">
+        {cats.map((c, i) => (
+          <span
+            key={c}
+            className={`rounded-full px-2.5 py-1 text-[11px] ${
+              i === 0
+                ? "border border-launcher-border bg-launcher-card font-medium text-launcher-text"
+                : "text-launcher-muted"
+            }`}
+          >
+            {c}
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 rounded-lg border border-launcher-border bg-launcher-card px-2.5 py-1.5 text-[11px] text-launcher-muted">
+          <Search className="h-3 w-3" />
+          搜索游戏版本
         </div>
       </div>
-      <div className="mt-4 space-y-2.5">
-        {mods.map((m) => (
+      <div className="space-y-1.5">
+        {versions.map((v) => (
           <div
-            key={m.name}
-            className="rounded-xl border border-line-soft bg-subtle px-3 py-2.5"
+            key={v.name}
+            className="flex items-center justify-between rounded-xl border border-launcher-border bg-launcher-card px-3 py-2"
           >
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-xs font-medium">{m.name}</div>
-                <div className="mt-0.5 text-[10px] text-muted">{m.tag}</div>
-              </div>
-              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-accent text-white">
-                <Download className="h-3 w-3" />
-              </div>
+            <div>
+              <div className="text-sm font-bold text-launcher-text">{v.name}</div>
+              <div className="mt-0.5 text-[10px] text-launcher-muted">{v.tag}</div>
             </div>
-            {m.progress !== "0%" && (
-              <div className="mt-2 h-1 overflow-hidden rounded-full bg-track">
-                <div
-                  className="h-full accent-gradient"
-                  style={{ width: m.progress }}
-                />
-              </div>
-            )}
+            <button
+              type="button"
+              className="rounded-lg bg-launcher-accent px-3 py-1.5 text-xs font-medium text-white"
+            >
+              安装
+            </button>
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function FeatureTab() {
+  return (
+    <div className="space-y-3">
+      <div className="rounded-xl border border-launcher-border bg-launcher-card p-3">
+        <div className="text-xs font-semibold text-launcher-text">直链下载</div>
+        <div className="mt-0.5 text-[10px] text-launcher-muted">
+          粘贴链接，选择存放位置，多线程高速下载
+        </div>
+        <div className="mt-3 space-y-2">
+          <div className="rounded-lg border border-launcher-border bg-launcher-input px-2.5 py-2 text-[11px] text-launcher-muted">
+            https://example.com/foo.jar
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="flex-1 rounded-lg border border-launcher-border bg-launcher-input px-2.5 py-2 text-[11px] text-launcher-muted">
+              保存到
+            </div>
+            <span className="rounded-lg border border-launcher-border bg-launcher-card px-2.5 py-2 text-[11px] text-launcher-muted">
+              浏览…
+            </span>
+          </div>
+        </div>
+        <div className="mt-3 flex h-9 w-full items-center justify-center rounded-lg bg-launcher-accent text-xs font-medium text-white">
+          开始下载
+        </div>
+      </div>
+      <div className="rounded-xl border border-launcher-border bg-launcher-card p-3">
+        <div className="flex items-center justify-between">
+          <div className="text-xs font-semibold text-launcher-text">拖入历史</div>
+          <span className="text-[10px] text-launcher-muted">共 0 个</span>
+        </div>
+        <div className="mt-2 rounded-lg border border-dashed border-launcher-border py-4 text-center text-[10px] text-launcher-muted">
+          还没有拖进来过文件
+        </div>
       </div>
     </div>
   );
 }
 
 function AppearanceTab() {
-  const swatches = [
-    "#3b82f6",
-    "#22c55e",
-    "#eab308",
-    "#f97316",
-    "#ef4444",
-    "#a855f7",
-  ];
+  const swatches = ["#2ea043", "#3b82f6", "#eab308", "#f97316", "#ef4444", "#a855f7"];
   return (
-    <div>
-      <div className="text-sm font-medium">主题配色</div>
-      <div className="mt-4 flex flex-wrap gap-3">
-        {swatches.map((c) => (
-          <div
-            key={c}
-            className="h-8 w-8 rounded-full border border-line"
-            style={{ backgroundColor: c }}
-          />
-        ))}
-      </div>
-      <div className="mt-6 text-sm font-medium">背景模糊</div>
-      <div className="mt-4 flex items-center gap-3">
-        <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-track">
-          <div className="h-full w-2/3 rounded-full accent-gradient" />
+    <div className="space-y-3">
+      <div className="rounded-xl border border-launcher-border bg-launcher-card p-3">
+        <div className="text-xs font-semibold text-launcher-text">主题配色</div>
+        <div className="mt-3 flex flex-wrap gap-2.5">
+          {swatches.map((c) => (
+            <div
+              key={c}
+              className="h-7 w-7 rounded-full border border-launcher-border"
+              style={{ backgroundColor: c }}
+            />
+          ))}
         </div>
-        <span className="text-[11px] text-muted">8 px</span>
       </div>
-      <div className="mt-6 flex items-center gap-2">
-        <div className="rounded-lg border border-line-soft bg-accent-soft px-2.5 py-1.5 text-[10px] font-medium text-accent">
-          视频循环 · BETA
-        </div>
-        <div className="rounded-lg border border-line-soft px-2.5 py-1.5 text-[10px] text-muted">
-          恢复默认
+      <div className="rounded-xl border border-launcher-border bg-launcher-card p-3">
+        <div className="text-xs font-semibold text-launcher-text">背景</div>
+        <div className="mt-3 flex items-center gap-2">
+          <div className="rounded-lg bg-launcher-accent-soft px-2.5 py-1.5 text-[11px] font-medium text-launcher-accent">
+            图片 / 视频
+          </div>
+          <div className="rounded-lg border border-launcher-border px-2.5 py-1.5 text-[11px] text-launcher-muted">
+            纯色
+          </div>
         </div>
       </div>
     </div>
@@ -145,36 +242,32 @@ function AppearanceTab() {
 function SettingsTab() {
   const ram = ["2 GB", "4 GB", "6 GB", "8 GB"];
   return (
-    <div>
-      <div className="text-sm font-medium">Java 路径</div>
-      <div className="mt-3 rounded-xl border border-line-soft bg-subtle px-3 py-2.5">
-        <div className="text-[11px] font-medium">Java 17 (17.0.2)</div>
-        <div className="mt-0.5 truncate text-[10px] text-muted">
-          C:\Program Files\Java\jdk-17\bin\javaw.exe
-        </div>
-      </div>
-      <div className="mt-3 flex items-center gap-2">
-        <div className="rounded-lg bg-accent-soft px-2.5 py-1.5 text-[10px] font-medium text-accent">
-          自动选择
-        </div>
-        <div className="rounded-lg border border-line-soft px-2.5 py-1.5 text-[10px] text-muted">
-          手动选择
-        </div>
-      </div>
-      <div className="mt-6 text-sm font-medium">内存分配</div>
-      <div className="mt-3 grid grid-cols-4 gap-2">
-        {ram.map((r, i) => (
-          <div
-            key={r}
-            className={`rounded-lg px-2 py-2 text-center text-[11px] ${
-              i === 3
-                ? "bg-accent font-medium text-white"
-                : "border border-line-soft text-muted"
-            }`}
-          >
-            {r}
+    <div className="space-y-3">
+      <div className="rounded-xl border border-launcher-border bg-launcher-card p-3">
+        <div className="text-xs font-semibold text-launcher-text">Java 路径</div>
+        <div className="mt-2 rounded-lg border border-launcher-border bg-launcher-input px-2.5 py-2">
+          <div className="text-[11px] font-medium text-launcher-text">Java 21 (21.0.1)</div>
+          <div className="mt-0.5 truncate text-[10px] text-launcher-muted">
+            C:\Program Files\Java\jdk-21\bin\javaw.exe
           </div>
-        ))}
+        </div>
+      </div>
+      <div className="rounded-xl border border-launcher-border bg-launcher-card p-3">
+        <div className="text-xs font-semibold text-launcher-text">内存分配</div>
+        <div className="mt-2.5 grid grid-cols-4 gap-1.5">
+          {ram.map((r, i) => (
+            <div
+              key={r}
+              className={`rounded-lg px-2 py-2 text-center text-[11px] ${
+                i === 3
+                  ? "bg-launcher-accent font-medium text-white"
+                  : "border border-launcher-border text-launcher-muted"
+              }`}
+            >
+              {r}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -182,45 +275,71 @@ function SettingsTab() {
 
 export default function LauncherWindow() {
   const [active, setActive] = useState(0);
-  const ActiveIcon = tabs[active].icon;
 
   return (
-    <div className="glass-card relative overflow-hidden p-2 shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
-      <div className="flex items-center gap-2 border-b border-line-soft px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-[#f87171]" />
-        <span className="h-3 w-3 rounded-full bg-[#fbbf24]" />
-        <span className="h-3 w-3 rounded-full bg-[#34d399]" />
-        <span className="ml-3 text-xs font-medium text-muted">PDLauncher</span>
-      </div>
-
-      <div className="flex">
-        <div className="flex w-32 shrink-0 flex-col gap-1 border-r border-line-soft p-3">
-          {tabs.map((tab, i) => (
-            <button
-              key={tab.label}
-              type="button"
-              onClick={() => setActive(i)}
-              className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-[11px] transition-colors ${
-                i === active
-                  ? "bg-accent-soft font-medium text-accent"
-                  : "text-muted hover:text-fg"
-              }`}
-            >
-              <tab.icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-              {tab.label}
-            </button>
-          ))}
+    <div className="overflow-hidden rounded-xl bg-launcher-card shadow-[0_24px_80px_rgba(0,0,0,0.18)] ring-1 ring-black/10">
+      <div className="flex items-center justify-between border-b border-launcher-border bg-launcher-input">
+        <div className="flex items-center gap-2 pl-3">
+          <img src="/logo.png" alt="" className="h-4 w-4 rounded-sm" />
+          <span className="text-xs font-medium text-launcher-text">PDLauncher</span>
         </div>
-
-        <div className="min-h-[420px] flex-1 p-4">
-          <div className="mb-4 flex items-center gap-2 text-xs text-muted">
-            <ActiveIcon className="h-3.5 w-3.5" />
-            {tabs[active].label}
+        <div className="flex items-center">
+          <span className="flex h-9 w-11 items-center justify-center text-launcher-muted transition-colors hover:bg-launcher-card-soft">
+            <Minus className="h-4 w-4" strokeWidth={1.75} />
+          </span>
+          <span className="flex h-9 w-11 items-center justify-center text-launcher-muted transition-colors hover:bg-launcher-card-soft">
+            <Square className="h-3 w-3" strokeWidth={1.75} />
+          </span>
+          <span className="flex h-9 w-11 items-center justify-center text-launcher-muted transition-colors hover:bg-red-500 hover:text-white">
+            <X className="h-4 w-4" strokeWidth={1.75} />
+          </span>
+        </div>
+      </div>
+      <div className="flex">
+        <SideNav active={active} setActive={setActive} />
+        <div className="flex h-[420px] flex-1 flex-col bg-launcher-bg p-4">
+          <div key={active} className="animate-fade-in-up flex flex-1 flex-col">
+            {active === 0 && (
+              <>
+                <PageHeader title="首页" subtitle="启动游戏" />
+                <div className="mt-3">
+                  <HomeTab />
+                </div>
+              </>
+            )}
+            {active === 1 && (
+              <>
+                <PageHeader title="下载中心" subtitle="游戏版本、模组、整合包、光影与材质包" />
+                <div className="mt-3">
+                  <DownloadTab />
+                </div>
+              </>
+            )}
+            {active === 2 && (
+              <>
+                <PageHeader title="功能" subtitle="直链下载、自动拖拽加入历史" />
+                <div className="mt-3">
+                  <FeatureTab />
+                </div>
+              </>
+            )}
+            {active === 3 && (
+              <>
+                <PageHeader title="外观" subtitle="主题配色与背景" />
+                <div className="mt-3">
+                  <AppearanceTab />
+                </div>
+              </>
+            )}
+            {active === 4 && (
+              <>
+                <PageHeader title="设置" subtitle="Java 与内存配置" />
+                <div className="mt-3">
+                  <SettingsTab />
+                </div>
+              </>
+            )}
           </div>
-          {active === 0 && <HomeTab />}
-          {active === 1 && <DownloadTab />}
-          {active === 2 && <AppearanceTab />}
-          {active === 3 && <SettingsTab />}
         </div>
       </div>
     </div>

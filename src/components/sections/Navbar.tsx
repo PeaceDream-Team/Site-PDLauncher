@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X, Users } from "lucide-react";
 import Button from "@/components/ui/Button";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const links = [
   { href: "#home", label: "首页" },
   { href: "#features", label: "特性" },
-  { href: "#download", label: "下载" },
+  { href: "#beta", label: "内测" },
   { href: "#faq", label: "常见问题" },
 ];
 
@@ -49,9 +49,9 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          <Button href="#download" className="h-9 px-4">
-            <Download className="h-4 w-4" strokeWidth={2} />
-            立即下载
+          <Button href="#beta" className="h-9 px-4">
+            <Users className="h-4 w-4" strokeWidth={2} />
+            参加内测
           </Button>
         </div>
 
@@ -86,9 +86,9 @@ export default function Navbar() {
             ))}
             <div className="mt-2 flex items-center justify-between gap-3">
               <ThemeToggle />
-              <Button href="#download" onClick={() => setOpen(false)} className="h-9 flex-1">
-                <Download className="h-4 w-4" strokeWidth={2} />
-                立即下载
+              <Button href="#beta" onClick={() => setOpen(false)} className="h-9 flex-1">
+                <Users className="h-4 w-4" strokeWidth={2} />
+                参加内测
               </Button>
             </div>
           </div>

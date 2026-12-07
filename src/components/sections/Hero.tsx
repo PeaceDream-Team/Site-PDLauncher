@@ -1,4 +1,4 @@
-import { Download, ChevronRight } from "lucide-react";
+import { ChevronRight, Users } from "lucide-react";
 import Button from "@/components/ui/Button";
 import RotateWord from "@/components/ui/RotateWord";
 import LauncherWindow from "@/components/ui/LauncherWindow";
@@ -24,9 +24,9 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Button href="#download">
-                <Download className="h-4 w-4" strokeWidth={2} />
-                立即下载
+              <Button href="#beta">
+                <Users className="h-4 w-4" strokeWidth={2} />
+                参加内测
               </Button>
               <Button href="#features" variant="ghost">
                 了解更多
@@ -37,7 +37,7 @@ export default function Hero() {
 
           <div className="relative hidden lg:block">
             <div className="absolute -inset-8 rounded-[32px] bg-accent/20 blur-3xl" />
-            <div className="translate-x-[40%]">
+            <div className="translate-x-[45%]">
               <LauncherWindow />
             </div>
           </div>
