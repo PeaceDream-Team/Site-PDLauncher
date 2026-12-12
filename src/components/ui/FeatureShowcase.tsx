@@ -8,7 +8,6 @@ import {
   User,
   Search,
 } from "lucide-react";
-import SectionHeader from "@/components/ui/SectionHeader";
 
 const features = [
   {
@@ -194,37 +193,42 @@ const features = [
 
 export default function FeatureShowcase() {
   return (
-    <section id="features" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5">
-        <SectionHeader eyebrow="Features" title="为什么选择 PDLauncher" />
-        <div className="mt-12 space-y-16 sm:space-y-24">
-          {features.map((f, i) => (
-            <div
-              key={f.title}
-              className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
-            >
-              <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                  <f.icon className="h-6 w-6" strokeWidth={1.75} />
-                </div>
-                <h3 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-                  {f.title}
-                </h3>
-                <p className="mt-3 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-                  {f.desc}
-                </p>
+    <>
+      {features.map((f, i) => (
+        <section
+          key={f.title}
+          className="relative flex items-center overflow-hidden"
+          style={{ height: "100vh" }}
+        >
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-8 px-5 lg:grid-cols-2 lg:gap-16">
+            <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-semibold tracking-widest text-accent">
+                  0{i + 1}
+                </span>
+                <span className="h-px w-8 bg-line" />
+                <span className="text-xs font-medium text-muted">FEATURES</span>
               </div>
-              <div
-                className={`rounded-2xl bg-launcher-bg p-4 ring-1 ring-black/5 ${
-                  i % 2 === 1 ? "lg:order-1" : ""
-                }`}
-              >
-                {f.visual}
+              <div className="mt-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <f.icon className="h-6 w-6" strokeWidth={1.75} />
               </div>
+              <h3 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
+                {f.title}
+              </h3>
+              <p className="mt-3 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+                {f.desc}
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+            <div
+              className={`rounded-2xl bg-launcher-bg p-4 ring-1 ring-black/5 ${
+                i % 2 === 1 ? "lg:order-1" : ""
+              }`}
+            >
+              {f.visual}
+            </div>
+          </div>
+        </section>
+      ))}
+    </>
   );
 }

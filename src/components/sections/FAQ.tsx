@@ -31,8 +31,11 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-5">
+    <section
+      className="relative flex items-center"
+      style={{ height: "100vh" }}
+    >
+      <div className="mx-auto w-full max-w-3xl px-5">
         <SectionHeader eyebrow="FAQ" title="常见问题" />
         <div className="mt-10 space-y-3">
           {faqs.map((f) => (
@@ -42,6 +45,27 @@ export default function FAQ() {
               answer={f.answer}
             />
           ))}
+        </div>
+        <div className="mt-10 border-t border-line-soft pt-6">
+          <div className="flex flex-col items-center gap-3 text-xs text-muted">
+            <div className="flex gap-4">
+              <a
+                href="https://www.peacedream.fun"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-fg"
+              >
+                门户首页
+              </a>
+              <a href="/privacy" className="transition-colors hover:text-fg">
+                隐私政策
+              </a>
+              <a href="/terms" className="transition-colors hover:text-fg">
+                使用条款
+              </a>
+            </div>
+            <span>© 2026 PeaceDream 和梦团队. All rights reserved.</span>
+          </div>
         </div>
       </div>
     </section>

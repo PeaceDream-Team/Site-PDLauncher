@@ -55,7 +55,7 @@ function SideNav({ active, setActive }: { active: number; setActive: (i: number)
           );
         })}
       </nav>
-      <div className="mt-auto px-4 pb-3 text-[10px] text-launcher-muted">正式版 1.0.2</div>
+      <div className="mt-auto px-4 pb-3 text-[10px] text-launcher-muted">正式版 1.0.3</div>
     </div>
   );
 }

@@ -7,7 +7,7 @@ interface ButtonProps {
   children: React.ReactNode;
   variant?: Variant;
   className?: string;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent<HTMLElement>) => void;
 }
 
 export default function Button({

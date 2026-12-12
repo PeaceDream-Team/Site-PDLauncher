@@ -1,15 +1,20 @@
-import { ChevronRight, Users } from "lucide-react";
+import { ChevronRight, Download } from "lucide-react";
 import Button from "@/components/ui/Button";
 import RotateWord from "@/components/ui/RotateWord";
 import LauncherWindow from "@/components/ui/LauncherWindow";
 
+const goSlide = (index: number) => {
+  const w = window as unknown as { __slideGo?: (i: number) => void };
+  w.__slideGo?.(index);
+};
+
 export default function Hero() {
   return (
     <section
-      id="home"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      className="relative flex items-center overflow-hidden"
+      style={{ height: "100vh" }}
     >
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto w-full max-w-6xl px-5">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col items-start gap-6">
             <h1 className="text-4xl font-semibold leading-[1.15] tracking-tight text-fg sm:text-5xl lg:text-6xl">
@@ -24,11 +29,24 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Button href="#beta">
-                <Users className="h-4 w-4" strokeWidth={2} />
-                参加内测
+              <Button
+                href="#download"
+                onClick={(e) => {
+                  e?.preventDefault();
+                  goSlide(7);
+                }}
+              >
+                <Download className="h-4 w-4" strokeWidth={2} />
+                下载
               </Button>
-              <Button href="#features" variant="ghost">
+              <Button
+                href="#features"
+                variant="ghost"
+                onClick={(e) => {
+                  e?.preventDefault();
+                  goSlide(2);
+                }}
+              >
                 了解更多
                 <ChevronRight className="h-4 w-4" strokeWidth={2} />
               </Button>

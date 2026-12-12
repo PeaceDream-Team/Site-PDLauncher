@@ -12,10 +12,18 @@ export default function Footer() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
-          <a href="#" className="transition-colors hover:text-fg">
+          <a
+            href="https://www.peacedream.fun"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-fg"
+          >
+            门户首页
+          </a>
+          <a href="/privacy" className="transition-colors hover:text-fg">
             隐私政策
           </a>
-          <a href="#" className="transition-colors hover:text-fg">
+          <a href="/terms" className="transition-colors hover:text-fg">
             使用条款
           </a>
           <a href="#faq" className="transition-colors hover:text-fg">
